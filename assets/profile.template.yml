@@ -1,0 +1,75 @@
+# profile.yml — HỒ SƠ KINH NGHIỆM CỦA BẠN
+#
+# QUAN TRỌNG: Chỉ BẠN được điền file này. Claude KHÔNG được tự suy diễn hay "đoán hộ" kinh
+# nghiệm của bạn — mọi ô trống nghĩa là "chưa xác nhận", không phải "coi như không có".
+# Ngoại lệ duy nhất (28/10/2026): bạn gửi CV PDF khi gọi skill → Claude CHÉP từ CV vào file này,
+# mỗi mục kèm "CV: <trích nguyên văn>", đặt review_status "chờ duyệt" và dừng chờ bạn duyệt
+# (SKILL.md §0.2). Profile cũ được lưu ở runs/_archive/profile-<ngày>.yml.
+# node fit_comparator CHỈ được tính một kỹ năng là "matched" nếu nó có trong file này
+# (hoặc trong confirmations.yml, sinh ra khi bạn trả lời câu hỏi lúc chạy).
+#
+# Cách điền: xoá ví dụ mẫu (đánh dấu "# VÍ DỤ"), điền thông tin thật của bạn. Ô nào không có
+# thật thì để trống hoặc xoá dòng — đừng điền đại cho đủ, vì hệ thống sẽ tính đó là bằng chứng.
+
+owner: "monbeos"
+updated: "2026-09-04"        # cập nhật ngày mỗi lần sửa file này
+source: "manual"             # "manual" = bạn tự điền · "cv:<tên file>" = Claude chép từ CV
+review_status: "đã duyệt"    # "chờ duyệt" = chép từ CV, bạn chưa xem → skill KHÔNG dùng để chấm điểm
+
+experience:
+  # VÍ DỤ — xoá khối này và điền domain thật của bạn (tối đa 5 domain: devops, devsecops, it_support, it_helpdesk, ux_ui)
+  - domain: devops
+    years: 0,5
+    roles: ["DevOps Engineer", "System Administrator"]
+    tools_used:                     # CHỈ liệt kê công cụ bạn ĐÃ DÙNG THẬT, không phải "biết tên"
+      - name: "Docker"
+        proficiency: "thành thạo"    # thành thạo / trung bình / mới học
+        evidence: "Dùng hàng ngày, tự viết Dockerfile cho 5 service ở công ty X"
+      - name: "Kubernetes"
+        proficiency: "trung bình"
+        evidence: "Đã deploy và vận hành cluster nhỏ (3 node) trong 6 tháng"
+    certifications: []              # ví dụ: ["AWS Certified SysOps Administrator"]
+    project_evidence: "Mô tả ngắn 1-2 dự án cụ thể, có số liệu nếu có (quy mô hệ thống, uptime, số incident xử lý...)"
+
+  - domain: devsecops
+    years: null
+    roles: []
+    tools_used: []
+    certifications: []
+    project_evidence: ""
+
+  - domain: it_support
+    years: null
+    roles: []
+    tools_used: []
+    certifications: []
+    project_evidence: ""
+
+  - domain: it_helpdesk
+    years: null
+    roles: []
+    tools_used: []
+    certifications: []
+    project_evidence: ""
+
+  - domain: ux_ui
+    years: null                     # ví dụ: 1.5
+    roles: []                       # ví dụ: ["UX/UI Designer", "Product Designer (freelance/personal project)"]
+    tools_used:                     # ví dụ các công cụ thường gặp — CHỈ liệt kê cái bạn ĐÃ DÙNG THẬT
+      # - name: "Figma"
+      #   proficiency: "trung bình"
+      #   evidence: "Tự thiết kế UI cho 2 personal project, không dùng AI hỗ trợ"
+      []
+    certifications: []
+    project_evidence: ""            # ví dụ: mô tả ngắn 1-2 project cá nhân đã làm (loại app, số màn hình, có test người dùng chưa...)
+
+preferences:
+  locations: []                     # ví dụ: ["Hà Nội", "Đà Nẵng", "Remote"] — hệ thống chỉ giữ tin ở Hà Nội/Đà Nẵng (hoặc bán kính ~100km quanh 2 thành phố này) và tin remote, xem graph-spec.md §2b
+  salary_expectation: ""            # ví dụ: "20-25 triệu"
+  work_mode: ""                     # remote / onsite / hybrid
+  seniority_target: ""              # fresher / junior / mid / senior
+
+confirmed_gaps:
+  # Kỹ năng bạn TỰ BIẾT mình chưa có — khai ở đây để hệ thống không hỏi lại mỗi lần chạy.
+  # VÍ DỤ: "Chưa có kinh nghiệm Terraform", "Chưa thi chứng chỉ bảo mật nào"
+  - ""

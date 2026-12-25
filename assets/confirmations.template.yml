@@ -1,0 +1,15 @@
+# confirmations.yml — do hệ thống tự ghi, KHÔNG tự sửa tay
+#
+# Mỗi khi fit_comparator gặp một yêu cầu trong JD mà profile.yml không nói tới, hệ thống sẽ
+# hỏi bạn qua human_gate thay vì tự đoán. Câu trả lời của bạn được ghi vào đây để lần chạy
+# sau (kể cả đợt 2, đợt 3 trong cùng lần chạy) không hỏi lại câu đã trả lời.
+#
+# File này bắt đầu rỗng. Copy thành runs/state/confirmations.yml trước lần chạy đầu tiên.
+
+answers: []
+# Định dạng mỗi câu trả lời sau khi hệ thống ghi vào, để bạn hình dung:
+# - asked_for_skill: "Terraform"
+#   domain: devops
+#   your_answer: "chưa dùng thật, chỉ đọc qua tài liệu"
+#   counts_as_evidence: false
+#   run_id: "2026-08-25-r01"

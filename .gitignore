@@ -1,0 +1,12 @@
+# Kết quả chạy thật — chứa hồ sơ cá nhân và dữ liệu tin tuyển dụng, KHÔNG commit
+profile.yml
+runs/state/
+runs/_archive/
+runs/20*/
+export_input.json
+*.xlsx
+cv_text.txt
+
+__pycache__/
+*.pyc
+.DS_Store

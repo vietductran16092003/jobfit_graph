@@ -1,0 +1,39 @@
+# constraints/budget.yml — Lớp 5 · Ràng buộc cứng (ngân sách)
+#
+# Trần token, fan-out width, và điều kiện ép chế độ full. Ước lượng, chưa đo bằng chạy thật —
+# xem "Giới hạn đã biết" trong docs/JF-HD-01-huong-dan-su-dung.docx.
+# Nguồn sự thật kiến trúc vẫn là graph-spec.md; file này là cấu hình cụ thể node đọc.
+
+budget:
+  run_token_cap_full: 260000          # 5 domain × 7 nguồn (tăng từ 220000 khi thêm nguồn careers 15/12/2026)
+  run_token_cap_incremental: 100000   # chỉ dùng khi người dùng chủ động chọn incremental — xem runs/README.md
+  per_node_token_cap: 12000
+
+  width:
+    fan_out_width_phase1: 4   # tối đa 4 source_worker chạy song song / batch
+    fan_out_width_phase2: 3   # đúng 3 fit_comparator (skills/experience/context)
+    reason_phase1: >
+      Domain×nguồn ghi cô lập theo từng ô, không worker nào gọi API rate-limit chung — xem
+      graph-spec.md §3.
+    reason_phase2: >
+      3 trục đọc cùng một tập JobRequirement + Profile ở chế độ CHỈ ĐỌC, ghi vào 3 nhánh
+      FitAssessment riêng phân tách theo field axis — xem schema/fit-assessment.md.
+
+  freshness:
+    # MỚI 15/12/2026 — xem failure_policies/per-node.md §2b
+    stale_cache_max_age_days: 30   # retrieved_at cũ hơn ngần này ngày so với ngày chạy → fetch_status = "stale_cache"
+    careers_verify_min_confidence: 75   # tin có match_confidence ≥ mức này mà thiếu deadline_date thì PHẢI xác minh ở nguồn careers
+    # Bảng chính chỉ gồm tin còn hạn; tin không ghi hạn sang sheet "Chưa rõ hạn" (15/12/2026)
+    unknown_deadline_goes_to_separate_sheet: true
+
+  cache:
+    hash_on: "JD text đã trích & chuẩn hoá, không phải HTML thô — xem reducers/README.md"
+    force_full_when:
+      - domain_scope_changed
+      - location_scope_changed
+      - no_previous_job_store
+      - no_previous_fingerprints
+      - new_run_not_resume   # MỚI 04/09/2026 — mặc định mọi lần chạy không phải resume, xem runs/README.md
+
+  # Ép về full thì PHẢI ghi log rõ lý do (một trong các khoá trên) — im lặng ép full là lỗi
+  # thi hành, không phải hành vi đúng. Xem constraints/frozen-rules.md rule liên quan tới #9.

@@ -1,0 +1,83 @@
+# docs/skill-taxonomy.yml — Lớp 2 · Phương pháp luận (gộp kỹ năng)
+#
+# Trả lời: "hai tên kỹ năng khác nhau có phải là một không, và thuộc nhóm nào?" — dùng để GỘP
+# hiển thị ở sheet "Khoảng trống kỹ năng" (scripts/export_excel.py đọc file này). Thêm 28/10/2026.
+#
+# Ba mức gộp, script áp dụng theo thứ tự:
+#   1. aliases  — cùng một kỹ năng, khác cách viết (K8s = Kubernetes). So khớp không phân biệt
+#                 hoa/thường, dấu tiếng Việt, khoảng trắng, dấu gạch/chấm.
+#   2. groups   — các kỹ năng chung một nhóm (AWS, Azure, GCP → Cloud). Nhóm hiện thành một dòng
+#                 tổng, các kỹ năng con thụt vào bên dưới — tên gốc KHÔNG bị mất.
+#   3. domain   — cùng kỹ năng ở nhiều domain → một dòng, cột Domain liệt kê tất cả (tự động,
+#                 không cần cấu hình).
+# Kỹ năng không có trong file này: vẫn gộp mức 1 kiểu cơ bản (khác hoa/thường/dấu/khoảng trắng)
+# và mức 3, rồi xếp vào nhóm "Khác".
+#
+# CHỈ ảnh hưởng HIỂN THỊ báo cáo. Không dùng file này để suy ra người dùng "có" kỹ năng nào —
+# khớp/không khớp vẫn do fit_comparator quyết định theo evidence_refs (frozen rule #1).
+# Muốn thêm alias/nhóm: sửa file này, đừng gộp tay lúc chạy.
+
+aliases:              # tên chuẩn: [các cách viết khác]
+  Kubernetes: [k8s, kube]
+  Docker: [docker container, containerization docker]
+  Helm: [helm chart, helm charts]
+  OpenShift: [openshift container platform, ocp]
+  AWS: [amazon web services, amazon aws]
+  Azure: [microsoft azure, ms azure]
+  GCP: [google cloud, google cloud platform]
+  Jenkins: [jenkins pipeline]
+  GitLab CI: [gitlab ci/cd, gitlab-ci, gitlab cicd, gitlab pipeline]
+  GitHub Actions: [github action, gh actions]
+  ArgoCD: [argo cd, argo-cd]
+  Azure DevOps: [azure pipelines]
+  CI/CD: [ci cd, cicd, ci/cd pipeline]
+  Terraform: [terraform iac]
+  Ansible: [ansible playbook]
+  CloudFormation: [aws cloudformation, cfn]
+  Prometheus: [prometheus monitoring]
+  Grafana: [grafana dashboard]
+  ELK Stack: [elk, elastic stack, elasticsearch logstash kibana]
+  Zabbix: []
+  SonarQube: [sonar, sonarcloud]
+  SAST: [static application security testing, static code analysis]
+  DAST: [dynamic application security testing]
+  OWASP: [owasp top 10, owasp top ten]
+  Trivy: []
+  HashiCorp Vault: [vault]
+  SIEM: [security information and event management]
+  Linux: [linux administration, linux system administration, ubuntu, centos, rhel]
+  Windows Server: [windows server administration, win server]
+  Networking: [network, tcp/ip, mạng máy tính, quản trị mạng, ccna networking]
+  Active Directory: [microsoft active directory]
+  Bash: [shell, shell script, shell scripting, bash script]
+  PowerShell: [powershell script]
+  Python: [python3, python scripting]
+  Go: [golang]
+  Microsoft 365: [office 365, o365, ms office, microsoft office]
+  ITIL: [itil v4, itil foundation]
+  Ticketing system: [jira service management, servicenow, helpdesk ticketing, hệ thống ticket]
+  Hardware troubleshooting: [sửa chữa phần cứng, xử lý sự cố phần cứng, hardware support]
+  Figma: []
+  Adobe XD: [xd]
+  Photoshop: [adobe photoshop]
+  Illustrator: [adobe illustrator]
+  User research: [ux research, nghiên cứu người dùng]
+  Wireframing: [wireframe, wireframes]
+  Prototyping: [prototype, prototypes]
+  Design system: [design systems, hệ thống thiết kế]
+  Tiếng Anh: [english, tiếng anh giao tiếp, english communication, tiếng anh đọc hiểu, toeic, ielts]
+  Tiếng Nhật: [japanese, jlpt]
+
+groups:               # tên nhóm: [tên chuẩn ở trên]
+  Container & Orchestration: [Kubernetes, Docker, Helm, OpenShift]
+  Cloud: [AWS, Azure, GCP]
+  CI/CD: [CI/CD, Jenkins, GitLab CI, GitHub Actions, ArgoCD, Azure DevOps]
+  IaC & cấu hình: [Terraform, Ansible, CloudFormation]
+  Monitoring & Logging: [Prometheus, Grafana, ELK Stack, Zabbix]
+  Bảo mật / DevSecOps: [SonarQube, SAST, DAST, OWASP, Trivy, HashiCorp Vault, SIEM]
+  Hệ điều hành & mạng: [Linux, Windows Server, Networking, Active Directory]
+  Lập trình & scripting: [Bash, PowerShell, Python, Go]
+  Hỗ trợ IT: [Microsoft 365, ITIL, Ticketing system, Hardware troubleshooting]
+  Công cụ thiết kế: [Figma, Adobe XD, Photoshop, Illustrator]
+  Quy trình UX: [User research, Wireframing, Prototyping, Design system]
+  Ngoại ngữ: [Tiếng Anh, Tiếng Nhật]
